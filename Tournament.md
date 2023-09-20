@@ -16,15 +16,20 @@ Main page
 flowchart TB
     id00(("Main page"))
     --> t[/Tournament/]
-    --> id0{"Is registration date set?"}
-    --> id1{"Did registration begin?"} & id3[/"Registration will begin shortly."/] 
+    --> id0{"Is registration date set?"} -->|Yes| id1{"Did registration begin?"}
+    id0 -->|No| id3[/"Registration will begin shortly."/] 
     id3 --> END(("end"))
 
-    id1 --> id2{"Did registration end?"} & id3
+    id1 --> |Yes| id2{"Did registration end?"} 
+    id1 --> |No| id3
 
-    id2 --> id5{Is tournament over?} & id4[Offer registration prompt]
+    id2 -->|Yes| id5{Is tournament over?} 
+    id2 --> |No| id4[Offer registration prompt]
     id4 --> END
-    id5 --> id6[Display winner's tribute] & id7[Display current tournament state]
+    id5 --> |Yes| id6[Display winner's tribute] 
+    id5 --> |No| id7[Display current tournament state]
     id6 & id7 --> END
 ```
+
+
 
