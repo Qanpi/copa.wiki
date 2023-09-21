@@ -31,5 +31,43 @@ flowchart TB
     id6 & id7 --> END
 ```
 
+tournament management
+```mermaid
+flowchart TB
+    id0(("Registration"))
+    --> t[/"Tournament"/]
+    --> q1{Has registration passed?}
 
+    q1 --> |Yes| q2{>0 participants?}
+    q1 --> |No| q3{End registration early?}
 
+    part[/Participants/] --> q2
+
+    q3 --> |Yes| q2
+    q3 --> |No| id0
+
+    q2 --> |Yes| id1((Group stage))
+    q2 --> |No| id0
+```
+
+Group stage
+
+```mermaid
+flowchart TB
+    begin(("Group stage"))
+    --> p0[Draw teams into groups]
+    --> p1[Schedule matches]
+    --> p2[Update match results] --> p1
+    p2 --> End((Bracket))
+```
+
+Bracket 
+```mermaid
+flowchart TB 
+    begin((Bracket))
+    --> p0[Create bracket]
+    --> p1[Schedule matches]
+    --> p2[Update match results]
+    p2 --> p1
+    p2 --> End((Winner))
+```
