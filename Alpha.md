@@ -61,9 +61,10 @@ Again, you **don't** have to follow this timeline closely! You are welcome to ju
 # 🚨 Gotchas!
 Some things you **should** be aware of: 
 * there is very limited user feedback currently, meaning the app won't necessarily tell you if something succeeded or failed -- you might have to figure that out on your own
-* i can't vouch for how well the app adapts to you using a phone, but that's def something worth exploring
+* i can't vouch for how well the app/layout adapts to you using a phone as opposed to pc, but that's def something worth exploring
 * the app may feel a bit slow/laggy 
 * there might be errors that cause the app to shutdown, i'll also be working on it in parallel so there might be some down time 
+* you might get rate limited if you send too many requests
 * gambling is not ready 😭 (atl yet) 
 
 # 📝 Reporting
