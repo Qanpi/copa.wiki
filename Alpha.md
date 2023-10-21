@@ -17,8 +17,7 @@ With that said, here is a (rough) timeline of how we will run Copa α. Each sect
 
 Note: **_Emphasized_** points are for the organizer (Urho).  
 
-### 21.10.23 Saturday
-now - 23:59: Registration
+### now - 22.10@12:00 | Registration
 * create team
 * invite other members to your team via a link
 * register for the tournament for a specific division
@@ -27,8 +26,7 @@ now - 23:59: Registration
 * **_view registered teams and their members_**
 * **_adjust registration dates_**
 
-### 22.10.23 Sunday
-00:00 - 23:59: Group stage
+### 22.10@12:00 - 24.10@23:59 | Group stage
 * **_draw teams into groups via fortune wheel_**
 * **_reset draw if desired_**
 * view the allocated groups and their rankings
@@ -40,8 +38,7 @@ now - 23:59: Registration
   * **_confirm match outcome_**
   * view match results and team standings in their respective groups
 
-### 23-24.10.23 Mon-Tue
-00:00 - 23:59: Bracket
+### 25.10@00:00 - 26.10@23.59 | Bracket
 
 Similar to what was mentioned above: 
 * **_preview and create bracket from the teams breaking_**
