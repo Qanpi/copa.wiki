@@ -13,15 +13,51 @@ The best way to do that is by gaslighting yourself into thinking you are actuall
 I'm on purpose refraining from overly detailed instructions, since you _should_ be able to find your way around intuitively. That's a big should.
 
 # 📆 Timeline
-With that said, here is a (rough) timeline of how we will run Copa α. Each section provides a launching pad for features you should be able to try out. **Bolded** points are for the organizer (Urho).  
+With that said, here is a (rough) timeline of how we will run Copa α. Each section provides a launching pad for features you can (but don't have to) try out. This might make more sense as we go along. 
 
-now - 18:00: Registration
+Note: **_Emphasized_** points are for the organizer (Urho).  
+
+### 21.10.23 Saturday
+now - 23:59: Registration
 * create team
 * invite other members to your team via a link
-* register for the tournament
+* register for the tournament for a specific division
+* review layout (mobile and pc) 
+* **_remove/unregister participant_**
+* **_view registered teams and their members_**
+* **_adjust registration dates_**
 
-18:00 - Registration closes
-* test 
+### 22.10.23 Sunday
+00:00 - 23:59: Group stage
+* **_draw teams into groups via fortune wheel_**
+* **_reset draw if desired_**
+* view the allocated groups and their rankings
+* **_schedule matches_** 
+* view scheduled matches, their time and location
+* **_run a match (irrespective of whether it's scheduled) using the in-built timer_**
+  * **_update match score live_**
+  * view match progress (time remaining, goals scored) in real-time
+  * **_confirm match outcome_**
+  * view match results and team standings in their respective groups
+
+### 23-24.10.23 Mon-Tue
+00:00 - 23:59: Bracket
+Similar to what was mentioned above: 
+* **_preview and create bracket from the teams breaking_**
+* **_schedule play-off matches_**
+* view scheduled matches
+* **_run matches live_**
+  * (see previous section) 
+
+### 25.10.23 Wed
+00:00 - 23:59: Winner ceremony
+* **_crown winner of the tournament_**
+* **_record winner in the all-time page_**
+* **_reset to be ready for the next copa_**
+
+Again, you **don't** have to follow this timeline closely! You are welcome to just check in to the website once in a while and do random shit as you please. 
+> Tangent: 
+> e.g. I just found out that deleting your team in the middle of the tournament that you are participating in makes all hell break loose. This is one of the reasons testing can be tricky. Don't be scared of doing batshit braindead go crazy go stupid things. If we don't stumble upon them now, then likely Akusti will later on. 
 
 # 🚨 Gotchas!
 Some things you **should** be aware of: 
@@ -29,6 +65,7 @@ Some things you **should** be aware of:
 * i can't vouch for how well the app adapts to you using a phone, but that's def something worth exploring
 * the app may feel a bit slow/laggy 
 * there might be errors that cause the app to shutdown, i'll also be working on it in parallel so there might be some down time 
+* gambling is not ready 😭 (atl yet) 
 
 # 📝 Reporting
 Once you encounter something that doesn't work as expected, please use this form to submit a report about it. If you have a suggestion, use this one instead. You can be as brief or descriptive as your time allows, though I and the prize money would of course prefer the latter :). 
