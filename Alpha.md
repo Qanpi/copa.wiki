@@ -47,7 +47,7 @@ Similar to what was mentioned above:
 * **_run matches live_**
   * (see previous section) 
 
-### 26.10 | Winner ceremony
+### 27.10 | Winner ceremony
 * **_crown winner of the tournament_**
 * **_record winner in the all-time page_**
 * **_reset to be ready for the next copa_**
