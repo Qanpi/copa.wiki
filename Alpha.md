@@ -12,7 +12,7 @@ The best way to do that is by gaslighting yourself into thinking you are actuall
 
 > Example: It hit me as soon as I sent the WA message to yall that if you try to join a team with an invite link but you're not signed out, then it will just hang the web page. Go try it out if you feel like it.
 
-I'm on purpose refraining from overly detailed instructions, since you _should_ be able to find your way around intuitively. That's a big should.
+Nevertheless, I'm trying to on purpose refrain from overly detailed instructions, since you _should_ be able to find your way around intuitively. That's a big should.
 
 # 📆 Timeline
 With that said, here is a (rough) timeline of how we will run Copa α. Each section provides a launching pad for features you can (but don't have to) try out. This might make more sense as we go along. 
