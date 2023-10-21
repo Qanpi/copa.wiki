@@ -42,6 +42,7 @@ now - 23:59: Registration
 
 ### 23-24.10.23 Mon-Tue
 00:00 - 23:59: Bracket
+
 Similar to what was mentioned above: 
 * **_preview and create bracket from the teams breaking_**
 * **_schedule play-off matches_**
