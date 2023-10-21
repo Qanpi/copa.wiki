@@ -10,6 +10,8 @@ In short, you are now an 'alpha' user (except Elias: Elias if you're reading thi
 
 The best way to do that is by gaslighting yourself into thinking you are actually registering for Copa. Can you easily find the registration prompt? Does inviting other players to join your team work? Is there something you can't find? etc.
 
+> Example: It hit me as soon as I sent the WA message to yall that if you try to join a team with an invite link but you're not signed out, then it will just hang the web page. Go try it out if you feel like it.
+
 I'm on purpose refraining from overly detailed instructions, since you _should_ be able to find your way around intuitively. That's a big should.
 
 # 📆 Timeline
