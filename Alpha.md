@@ -47,8 +47,7 @@ Similar to what was mentioned above:
 * **_run matches live_**
   * (see previous section) 
 
-### 25.10.23 Wed
-00:00 - 23:59: Winner ceremony
+### 26.10 | Winner ceremony
 * **_crown winner of the tournament_**
 * **_record winner in the all-time page_**
 * **_reset to be ready for the next copa_**
