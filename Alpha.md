@@ -65,7 +65,7 @@ Some things you **should** be aware of:
 * gambling is not ready 😭 (atl yet) 
 
 # 📝 Reporting
-Once you encounter something that doesn't work as expected, please use this form to submit a report about it. If you have a suggestion, use this one instead. You can be as brief or descriptive as your time allows, though I and the prize money would of course prefer the latter :). 
+You can always just message on WhatsApp. However, if you can afford it, once you encounter something that doesn't work as expected, please use this form to submit a report about it. If you have a suggestion, use this one instead. You can be as brief or descriptive as your time allows, though I and the prize money would of course prefer the latter :). 
 
 # 🏆 Prizes
 ## 'Bug hunter'
