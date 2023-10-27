@@ -34,6 +34,14 @@ flowchart TB
 tournament management
 ```mermaid
 flowchart TB
+    begin(("Kickstart"))
+    --> io0[/"Tournament"/]
+    --> p0["Schedule registration"]
+    --> End(("Registration"))
+```
+
+```mermaid
+flowchart TB
     id0(("Registration"))
     --> t[/"Tournament"/]
     --> q1{Has registration passed?}
