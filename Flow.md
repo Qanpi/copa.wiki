@@ -2,40 +2,31 @@ Tournament states.
 
 ```mermaid
     stateDiagram-v2
+        s0: Kickstart
         s1: Registration
         s2: Group stage
         s3: Bracket
-        [*] --> s1
+        s4: Completed
+        [*] --> s0 
+        s0 --> s1
         s1 --> s2
         s2 --> s3
-        s3 --> [*]
-```
-
-Main page
-```mermaid
-flowchart TB
-    id00(("Main page"))
-    --> t[/Tournament/]
-    --> id0{"Is registration date set?"} -->|Yes| id1{"Did registration begin?"}
-    id0 -->|No| id3[/"Registration will begin shortly."/] 
-    id3 --> END(("end"))
-
-    id1 --> |Yes| id2{"Did registration end?"} 
-    id1 --> |No| id3
-
-    id2 -->|Yes| id5{Is tournament over?} 
-    id2 --> |No| id4[Offer registration prompt]
-    id4 --> END
-    id5 --> |Yes| id6[Display winner's tribute] 
-    id5 --> |No| id7[Display current tournament state]
-    id6 & id7 --> END
+        s3 --> s4
+        s4 --> [*]
 ```
 
 tournament management
 ```mermaid
 flowchart TB
+    begin((No tournament))
+    --> org[/Organizer name and contacts/]
+    --> finish((Kickstart))
+```
+
+```mermaid
+flowchart TB
     begin(("Kickstart"))
-    --> io0[/"Tournament"/]
+    %%--> io0[/"Tournament"/]
     --> p0["Schedule registration"]
     --> End(("Registration"))
 ```
@@ -43,13 +34,14 @@ flowchart TB
 ```mermaid
 flowchart TB
     id0(("Registration"))
-    --> t[/"Tournament"/]
+    %%--> t[/"Tournament"/]
     --> q1{Has registration passed?}
 
-    q1 --> |Yes| q2{>0 participants?}
+    %%why two?
+    q1 --> |Yes| q2{>2 participants?} 
     q1 --> |No| q3{End registration early?}
 
-    part[/Participants/] --> q2
+    %%part[/Participants/] --> q2
 
     q3 --> |Yes| q2
     q3 --> |No| id0
@@ -66,7 +58,10 @@ flowchart TB
     --> p0[Draw teams into groups]
     --> p1[Schedule matches]
     --> p2[Update match results] --> p1
-    p2 --> End((Bracket))
+
+    p2 --> q1{Have all matches been played?}
+    q1 --> |Yes| End((Bracket))
+    q1 --> |No| p1
 ```
 
 Bracket 
@@ -76,6 +71,10 @@ flowchart TB
     --> p0[Create bracket]
     --> p1[Schedule matches]
     --> p2[Update match results]
-    p2 --> p1
-    p2 --> End((Winner))
+
+    p2 --> q1{Have all matches been played?}
+    q1 --> |Yes| p3 
+    q1 --> |No| p1
+
+    p3[Confirm winner] --> p4((Complete))
 ```
