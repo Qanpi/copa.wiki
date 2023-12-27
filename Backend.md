@@ -1,8 +1,12 @@
+## Class diagram of all (or most) backend logic 
+
 ```mermaid
 classDiagram
 direction TB
 
 namespace TournamentManagement {
+
+
     class RegistrationPeriod{
         Date from
         Date to
@@ -29,6 +33,12 @@ namespace TournamentManagement {
         Tournament getLatest()$
     }
 
+    class Notification {
+        String title
+        String body
+        Date createdAt
+    }
+
     class Division {
         String name
         String rules
@@ -37,6 +47,7 @@ namespace TournamentManagement {
     }
 }
 
+Tournament --o Notification
 Tournament --o Division
 
 namespace TournamentRunning {
@@ -146,19 +157,15 @@ Team "1" ..> "1" User: is managed by
 
 ```
 
-- should I include every setter and getter? 
-    - no but maybe mention it
 
-real-time match management flow chart
-    - pseudo code
-
+### Pseudo code for drawing groups
 ```
 GROUP_COUNT = INPUT()
 
-PARTICIPANTS = INPUT() //linkedList
+//PARTICIPANTS is a linked list of all teams registered
 N = PARTICIPANTS.length()
 
-SEEDING = new ArrayList<ArrayList>()
+SEEDING = new ArrayList<ArrayList>()  //2D array of groups:participants
 GROUP = 0
 
 while N > 0: 
@@ -171,3 +178,46 @@ while N > 0:
     GROUP++
     N--
 ``` 
+
+
+### Pseudo code for bracket/play-off stage
+```
+//CODE BELOW GENERATES A BRACKET FROM THE BREAKING PARTICIPANTS
+//i.e. if the breaking participants are ascribed a letter 
+//to represent their group stage and a number to represent their position, then
+//the bracket will be created as follows, with matches represented by connections
+//A1 -------\
+//A2 ---\    |
+//B1 ---/    |
+//B2 -------/
+//C1 -------\
+//C2 ---\    |
+//D1 ---/    |
+//D2 -------/
+
+
+//BREAKING_PARTICIPANTS is an array of all teams going past group stage
+N = BREAKING_PARTICIPANTS.length()
+
+//STEP is the number of participants breaking per group
+STEP = 2
+
+I = 0
+loop while I < N
+    GROUP_TOPPER = BREAKING_PARTICIPANTS[I]
+    NEXT_GROUP_BOTTOMER = BREAKING_PARTICIPANTS[I + STEP*2 - 1]
+
+    BRACKET.push(GROUP_TOPPER)
+    BRACKET.push(NEXT_GROUP_BOTTOMER)
+    I = I + STEP*2
+
+I = 2
+loop while I < N 
+    GROUP_TOPPER = BREAKING_PARTICIPANTS[I]
+    PREV_GROUP_BOTTOMER = BREAKING_PARTICIPANTS[I - 1]
+
+    BRACKET.push(GROUP_TOPPER)
+    BRACKET.push(PREV_GROUP_BOTTOMER) 
+    I = I + STEP*2
+    
+```

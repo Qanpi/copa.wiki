@@ -76,5 +76,6 @@ flowchart TB
     update --> loop
     loop{ELAPSED < DURATION} --> |Yes| score
     end
-    loop --> |No| last[Confirm results.] --> finish((Match complete))
+    loop --> |No| last[Confirm results.] 
+    --> finish(("Match complete"))
 ```
