@@ -3,7 +3,7 @@ Thank you for taking time out for this. If this looks scary, don't bother readin
 
 # 💼 Brief
 
-In short, you are now an 'alpha' user (except Elias: Elias if you're reading this, you're still a beta). Anyhow, this means your job is to poke around the app and find things that
+In short, you are now a 'beta' user (except Elias, you are just a beta). Anyhow, this means your job is to poke around the app and find things that
 1. don't work as expected,
 2. are unintuitive,
 3. are missing. 
