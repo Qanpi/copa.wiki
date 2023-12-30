@@ -4,7 +4,7 @@
 
 ## Copa how? 
 
-## How to navigate this wiki
+## A wiki for this wiki
 
 ## Acknowledgements
 ### People
