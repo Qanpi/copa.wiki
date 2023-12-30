@@ -1,14 +1,15 @@
-Welcome to the Copa wiki!
+## Copa what? 
 
-Three sections:
-- Frontend layout
-  - only necessary for complicated pages/components
-- Backend 
-  - states and flow
-  - validation and mving between stages
+## Copa why? 
 
+## Copa how? 
 
 ## Acknowledgements
+### People
+Jarmo Hurri
+L21i 
+
+### Packages
 In many ways, this application stands on the shoulders of open-source giants. 
 * brackets-manager
 * react-query
