@@ -17,4 +17,5 @@ In many ways, this application stands on the shoulders of open-source giants.
 * react-query
 * react-calendar-timeline
 * material UI
+* passport-js
 and more...
