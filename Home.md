@@ -4,6 +4,8 @@
 
 ## Copa how? 
 
+## How to navigate this wiki
+
 ## Acknowledgements
 ### People
 Jarmo Hurri
