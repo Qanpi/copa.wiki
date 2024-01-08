@@ -1,7 +1,8 @@
 Tournament states. 
 
 ```mermaid
-    stateDiagram-v2
+    stateDiagram-v2 
+        direction LR
         s0: Kickstart
         s1: Registration
         s2: Group stage

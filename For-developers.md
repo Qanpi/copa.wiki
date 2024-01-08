@@ -1,18 +1,253 @@
 # Overview
-At a high level of abstraction, Copa distills into four layers:  
+At a high level of abstraction, Copa distills into three layers:  
 1. Front-end
 2. Back-end
-3. The bridge between them
+3. The bridge between the two
 
-In this documentation, we will start with a high-level overview of the Copa functionality and how it's presented to the user (front-end), ending with a granular dive into how data is stored and manipulated (back-end). We will also examine the development workflow, and how you may contribute to the project.
+In this documentation, we will start with a high-level overview of the Copa functionality and how it's presented to the user, gradually building towards a more granular dive into how data is stored and what algorithms are present. We will also examine the development workflow, and how you may contribute to the project.
+
+### Disclaimer
+Before we begin, it's helpful to understand what Copa actually does, as outlined in the README on the main page. In addition, if there's anything you find unclear throughout, please don't hesitate to contact me so that I can improve the documentation.
 
 # Front-end
-To begin with, here is a crude representation of the Copa front-end. More specifically, each rounded rectangle represents a separate page on the website (URL address). Arrows represents links, i.e. how users may navigate the application.
+To begin with, below is a crude representation of the Copa front-end. More specifically, each rounded rectangle represents a separate page on the website (URL address). Arrows represents links, i.e. how users may navigate the application. Trapezoids are intended to group some pages into broader categories (drop-down menus in the app).
 
-![frontend](https://github.com/Qanpi/copa/assets/61239034/f11b0233-3399-4d92-bfcd-332ac5b5f75c)
+```mermaid
+flowchart LR
+    notifs(Notifications)
 
-In addition, the namespaces with a yellowish background (+ notifications) are the ones that change from tournament to tournament. The rest are visible to the users at all times.
+    home((Home page)) --> tournament[/Tournament\]
+
+    home --> profile(User profile)
+    subgraph current/running tournament
+    tournament --> parts(Participants)
+    tournament --> fixts(Matches)
+    tournament --> groups(Group stage)
+    tournament --> bracket(Playoff bracket)
+    tournament --> rules(Rules)
+    fixts --> match(Match page)
+    end
+
+    home --> match
+    home --> team(Team profile)
+
+    home --> alltime[/All-time\]
+    alltime --> hof(Hall of Fame)
+    alltime --> allteams(All teams)
+
+    parts --> team
+    match --> team
+    team <--> profile
+
+    home --> dashboard(Admin dashboard)
+    subgraph admin
+    dashboard --> wheel(Drawing wheel)
+    dashboard --> struct(Bracket creation)
+    end
+
+    home --> about(About)
+```
+
+Notice that the namespaces with a highlighted background (+ 'notifications') are the ones that change from tournament to tournament. The remaining pages are visible to the users at all times.
+
+
+## What is shown on the pages
+Most pages have conditional logic to determine what to display at a given timepoint. This is not directly reported in the documentation for all such occurences, but below is an example of the particularly overloaded home page. 
+
+```mermaid
+flowchart TB
+    id00(("Main page"))
+    --> t[/Tournament/]
+    --> id0{"Is registration date set?"} -->|Yes| id1{"Did registration begin?"}
+    id0 -->|No| id3[/"Registration will begin shortly."/] 
+    id3 --> END(("end"))
+
+    id1 --> |Yes| id2{"Did registration end?"} 
+    id1 --> |No| id3
+
+    id2 -->|Yes| id5{Is tournament over?} 
+    id2 --> |No| id4[Offer registration prompt]
+    id4 --> END
+    id5 --> |Yes| id6[Display winner's tribute] 
+    id5 --> |No| id7[Display current tournament state]
+    id6 & id7 --> END
+```
+It's good to familiarize yourself with this style of diagrams as they will be used further down to illustrate algorithms. The notation employed is in correspondance with the [IB guidelines](https://ib.compscihub.net/wp-content/uploads/2015/09/Flowcharts-Guide-1-NEW.pdf).
+
+## Design style
+Copa is designed around 4 vibrant colors: 
+
+In addition, you may find an AdobeXD file outlining the page layouts here. Below is a picture to give a rough idea, and of course the most up-to-date resource is the application itself.
+
+
+
+## Technologies used
+The front-end is built with React.js, in Typescript. If you're looking to contribute, it's recommended you familiarize yourself with [state management](https://react.dev/learn/managing-state) and [typing](https://www.typescriptlang.org/docs/handbook/2/basic-types.html). 
+
+Currently, there are no automated tests on the front-end (besides those in production :) ), but this will be a priority for me once I get to it.
 
 # Back-end 
-First, here is 
+We are now ready for a deeper glance into the back-end. The class diagram below represents the main entities found in Copa, most of them stored in the database under their respective collections. 
+
+![Alt text](Backend.md-1.svg)
+The diagram may seem overwhelming at first sight, but we will break our analysis of it into smaller pieces, guided by the rectangular borders (namespaces).
+
+First, consider the TeamManagement namespace whose sole responsibility is to keep track of all the created teams. Once a user makes a team (we will examine this process in detail later), that instance of the Team object is saved to the database, with the user inputted details, e.g. name.
+
+The UserManagement namespace is similar in its purpose, but for keeping track of all the registered users. It also stores some preferences (e.g. whether the profile should be visible to other users) and roles in case the user happens to be an admin.
+
+You'll notice (by the arrows between the Team and User blocks) that many users can be a part of one team, but only one user (the manager) can manage a single team, i.e. two managers are not allowed.
+
+Moving forwards, the TournamentManagement namespace is responsible for everything tournament related besides the actual games and statistics. In other words, it holds metadata such as registration dates, organizer name, current tournament state, etc. In addition, a single tournament can have multiple divisions which is to allow categories like men's, women's, newbies, etc. all in one Copa.
+
+Finally, the TournamentRunning namespace takes care of everything to do with the games, statistics, pairings, and so on. This chunk of logic is to a great extent handled by the brackets-manager package, with some tweaks to allow for match scheduling and LIVE updates. 
+
+In the center, the deceptively small Participant object ties everything together: division, team, and match scores. While it's possible to tie this directly to the team, the participant 'proxy' allows for a single team to have multiple participations across many Copas. In other words, a team is forever but a participant is only for the duration of a tournament. Despite that, this distinction is shown to a minimum to the user, so as not to confuse them. 
+
+## Technologies used
+The back-end is built with Node.js (Typescript), and Express as the web framework. If you're looking to contribute, understanding [types](https://expressjs.com/en/5x/api.html) and [HTTP servers](https://developer.mozilla.org/en-US/docs/Learn/Server-side/Express_Nodejs/routes) is a good place to start.  
+
+Additionally, the tests for backend functionality are written in [Jest](https://jestjs.io/). 
+
+
+# Pillar functionality
+We will now consider how both the front- and back-end interoperate to achieve some of the most prominent Copa functionality.
+
+## First, what is a Copa tournament? 
+Not surprisingly, Copa tournaments have a unique structure that is good to understand before any further exploration. In essence, a tournament can be in one of five unique states at a time: 
+
+```mermaid
+    stateDiagram-v2 
+        direction LR
+        s0: Kickstart
+        s1: Registration
+        s2: Group stage
+        s3: Bracket
+        s4: Completed
+        [*] --> s0 
+        s0 --> s1
+        s1 --> s2
+        s2 --> s3
+        s3 --> s4
+        s4 --> [*]
+```
+
+A tournament is kickstarted when it is first created, and completes when the organizer posts a tribute to the winning team.
+
+Furthermore, moving between each state requires some pre-conditions to be met. For instance, it makes no sense to move to the group stage if you don't have at least 2 registered participants.
+
+ This transition process is captured in the flowcharts below which represent the decisions and actions to be carried out by the organizer so as to move between the five states mentioned above.
+
+```mermaid
+flowchart TB
+    begin(( ))
+    --> org[/Organizer name and contacts/]
+    --> finish((Kickstart))
+```
+1. No tournament -> Kickstart
+
+The tournament is considered to have been kickstarted once the organizer enters their contacts and hits 'create'. 
+
+```mermaid
+flowchart TB
+    begin(("Kickstart"))
+    %%--> io0[/"Tournament"/]
+    --> p0["Schedule registration"]
+    --> End(("Registration"))
+```
+2. Kickstart -> Registration
+
+The tournament is in registration once the organizer sets the dates for the beginning and end of the registration period. 
+
+
+```mermaid
+flowchart TB
+    id0(("Registration"))
+    %%--> t[/"Tournament"/]
+    --> q1{Has registration passed?}
+
+    %%why two?
+    q1 --> |Yes| q2{>2 participants?} 
+    q1 --> |No| q3{End registration early?}
+
+    %%part[/Participants/] --> q2
+
+    q3 --> |Yes| q2
+    q3 --> |No| id0
+
+    q2 --> |Yes| id1((Group stage))
+    q2 --> |No| id0
+```
+3. Registration -> Group stage
+
+Moving to the group stage can be done at any time (even if registration still hasn't ended), as long as there are technically at least 2 participants necessary to a run a tournament.
+
+```mermaid
+flowchart TB
+    begin(("Group stage"))
+    --> p0[Draw teams into groups]
+    --> p1[Schedule matches]
+    --> p2[Update match results] --> p1
+
+    p2 --> q1{Have all matches been played?}
+    q1 --> |Yes| End((Bracket))
+    q1 --> |No| p1
+```
+4. Group stage -> Bracket
+
+Once the groups have been assigned with the fortune wheel, moving to the next stage (bracket) is just a matter of filling out all the round-robin matches' results, so that standings are available.
+
+```mermaid
+flowchart TB 
+    begin((Bracket))
+    --> p0[Create bracket]
+    --> p1[Schedule matches]
+    --> p2[Update match results]
+
+    p2 --> q1{Have all matches been played?}
+    q1 --> |Yes| p3 
+    q1 --> |No| p1
+
+    p3[Confirm winner] --> p4((Complete))
+```
+5. Bracket -> Completion
+
+Finally, to complete the tournament all play-off matches must be scored, and a winner verified by the organizer, upon which that team will be mentioned in the hall of fame.
+
+
+## General SPA architecture
+As mentioned, Copa is a single-page application (SPA), meaning that the routing to different pages (moving between URLs) actually occurs client-side. In turn, the back-end/server acts as an API, allowing front-end Javascript requests to fill in dynamic information. This may sound confusing, but refer to the diagram below for an example.
+
+![Alt text](Architecture.md-2.svg)
+
+Here, the user first opens the Copa home page in the browser, upon which that page (index.html) is returned by the server. All subsequent navigation and requests (e.g. to show upcoming matches, team profiles, etc.) will be dispatched from the client/browser to the API. It's the task of the API to find that information in the database and retrieve it to the user, where it will be placed in an appropriate location in the web page.
+
+## User authentication and authorization
+A more intricate flow of HTTP requests occurs when the user tries to login/register for the application. In this case, a third party--namely a Google server--is involved to fulfill the OAuth2.0 protocol. 
+
+```Note: Using OAuth2.0 via Google removes the need for proprietary management of passwords and logins, which is something I didn't want to venture into because of security risks/leaks. At the same time, it means the app sees the user's Google profile details (see below for exact specs), and potentially excludes those without a Google account (though this is rare nowadays).```
+
+A lot of the nitty-gritty of the OAuth2.0 protocol is handled by passport-js. Thus, it is not crucial to understand this part of the app, but I was curious to understand and so documented the steps anyways.
+
+![Alt text](Architecture.md-3.svg)
+
+In short, logging in redirects the user to an official Google login page, after which they sign in in the same way as to their Google account. This response is ultimately used to receive an access token and user profile details (e.g. name, avatar etc.). 
+
+Next, Copa checks if a user with that unique Google ID already exists in the Copa database, and if not, creates one with the username provided by Google. Crucially, it is possible to change your username for Copa afterwards, and at no other point is your Google ID disclosed. Passwords or any other sensitive data _never_ pass through Copa. 
+
+## Team creation
+Once a user is registered, they may choose to create or join a team. We will examine the former scenario first. 
+
+## Invite links 
+
+## Drawing groups 
+
+## Tournament management
+
+## Match scheduling
+
+## LIVE match updates
+
+## Exception handling
+
 
