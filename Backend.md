@@ -1,4 +1,4 @@
-## Class diagram of all (or most) backend logic 
+## Class diagram of all (or most) backend 
 
 ```mermaid
 classDiagram
