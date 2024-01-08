@@ -1,11 +1,15 @@
 # Overview
 At a high level of abstraction, Copa distills into three layers:  
-1. Back-end
-2. Front-end
+1. Front-end
+2. Back-end
 3. The bridge between them
 
-In this documentation, we will start from a granular dive into how data is stored and manipulated, and end at how it is displayed to the user on the web page. 
+In this documentation, we will start with a high-level overview of the Copa functionality and how it's presented to the user, ending with a granular dive into how data is stored and manipulated. 
 
-# Backend 
+# Front-end
+![frontend](https://github.com/Qanpi/copa/assets/61239034/f11b0233-3399-4d92-bfcd-332ac5b5f75c)
+
+
+# Back-end 
 First, here is 
 
