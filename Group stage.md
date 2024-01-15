@@ -12,12 +12,7 @@ The teams are then randomly allocated into these groups by the organizer, with h
 
 ![Alt text](img/draw_dnd.png)
 
-Next, the teams are put through a [round-robin](https://en.wikipedia.org/wiki/Round-robin_tournament) tournament, meaning that each team in a group will play against every other team in the same group. This will provide relative rankings, and only a select number of teams will procede from each group, as decided by the organizer. The application will help preview and construct the bracket, as shown below. 
-
-![Alt text](img/bracket_structure.png)
-
-> [!TIP] 
-> Generally, it's again best to select an even number of teams breaking. Continuing with the example above, 2 would be a good number of teams to procede from each group. 
+Next, the teams are put through a [round-robin](https://en.wikipedia.org/wiki/Round-robin_tournament) tournament, meaning that each team in a group will play against every other team in the same group. This will provide relative rankings, and only a select number of teams will procede from each group, as decided by the organizer.
 
 ### How are teams ranked within groups? 
 Currently, Copa supports only one method of ranking for the group stage. 
