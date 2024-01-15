@@ -7,7 +7,7 @@ At a high level of abstraction, Copa distills into three layers:
 The order of pages below will guide you through a high-level overview of the Copa functionality and how it's presented to the user, gradually building towards a more granular dive into how data is stored and what algorithms are present. We will also examine the development workflow, and how you may contribute to the project.
 
 > [!TIP]
-> Before you begin, it's helpful to understand what Copa actually does, as outlined in the [README](). 
+> Before you begin, it's helpful to understand what Copa actually does, as outlined in the [README](https://github.com/Qanpi/copa#copa-what). 
 
 ### Contents
 1. [Front-end](https://github.com/Qanpi/copa/wiki/Front-end)
