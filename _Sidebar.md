@@ -1,3 +1,5 @@
+* [Home](https://github.com/Qanpi/copa/wiki/Front-end)
+
 For developers:
 * [Front-end](https://github.com/Qanpi/copa/wiki/Front-end)
 * [Back-end](https://github.com/Qanpi/copa/wiki/Back-end)
