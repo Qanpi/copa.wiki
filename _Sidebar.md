@@ -1,4 +1,4 @@
-* [Home](https://github.com/Qanpi/copa/wiki/Front-end)
+* [Home](https://github.com/Qanpi/copa/wiki/Home)
 
 For developers:
 * [Front-end](https://github.com/Qanpi/copa/wiki/Front-end)
