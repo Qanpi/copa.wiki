@@ -20,8 +20,7 @@ In general, a Copa tournament can be in one of five unique states at a time:
 A tournament is kickstarted when it is first created, and completes when the organizer posts a tribute to the winning team.
 
 Furthermore, moving between each state requires some pre-conditions to be met. For instance, it makes no sense to move to the group stage if you don't have at least 2 registered participants.
-
- This transition process is captured in the flowcharts below which represent the decisions and actions to be carried out by the organizer so as to move between the five states mentioned above.
+This transition process is captured in the flowcharts below. See the pages about the [group](Group%20stage.md) or [bracket](Bracket.md) stages for more information about them individually.
 
 ### 1. No tournament -> Kickstart
 
@@ -103,5 +102,5 @@ flowchart TB
 
 
 > [!NOTE] 
-> In a similar manner to the above, completing the schedule is not required.
+> In a similar manner to the note above, completing the scheduling of matches is not required to complete the bracket.
 
