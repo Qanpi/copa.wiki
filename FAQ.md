@@ -1,8 +1,9 @@
 # FAQ
 
-### I'm experiencing technical difficulties. 
+### How do I report technical difficulties? 
 The most direct way to report problems is via the feedback tab on the right of the screen, as seen below.
-![Alt text](feeback.jpg)
+
+![Alt text](img/feedback.jpg)
 
 In case this doesn't work for you, or your issue is urgent, please don't hesitate to contact the organizer or me (the developer, contact information in the footer below).
 
@@ -12,7 +13,7 @@ Copa makes a point about collecting the minimum amount of data possible, and exp
 2. In addition, Azure [telemetry data](https://learn.microsoft.com/en-us/azure/azure-monitor/app/data-model-complete) (e.g. pages visited and the time when, but nothing personally identifiable) is collected for debugging and analytical purposes.    
 3. Finally, if you're a manager, you will be asked for a phone number which is only visible to the organizer when contact is needed.
 
-### I don't want my name to be public.
-No worries, the mission of this web app is to provide a stepping stone, NOT a barrier to participating in Copa. This means almost all features are opt-in, so you have to explicitly agree to enable things like public profiles and betting on your team's matches. 
+### Will everyone see my profile? 
+The mission of this web app is to provide a stepping stone, **NOT** a barrier to participating in Copa. This means almost all features are opt-in, so you have to explicitly agree to enable things like public profiles and betting on your team's matches; i.e., by default, your identity is hidden. 
 
 The **ONLY** requirement for you to participate in Copa is to register your team with a team name, no more no less.
