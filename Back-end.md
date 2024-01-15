@@ -1,7 +1,7 @@
 # Back-end 
 The class diagram below represents the main entities found in Copa, most of them stored in the database under their respective collections. 
 
-![Alt text](diagrams/Backend.md-1.svg)
+![Alt text](img/backend.svg)
 
 The diagram may seem overwhelming at first sight, but we will break our analysis of it into smaller pieces, guided by the rectangular borders (namespaces).
 
